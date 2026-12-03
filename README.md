@@ -28,6 +28,7 @@ Copy `.env.example` to `.env.local` and configure:
 | `NEXT_PUBLIC_SITE_URL` | Marketing origin for canonical, social metadata, sitemap, robots. Default `https://footfalliq.in`; choose the final origin before deployment. |
 | `NEXT_PUBLIC_APP_URL` | Login destination. Default `https://attendance.footfalliq.in`; verify the real application URL before launch. |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Optional approved company contact address; omitted by default. |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID` | GA4 measurement ID. Production uses `G-JZR0K1Q8QM` from `.env.production` for the existing GenIdCard Google tag (`GT-KTTDVPFF`). Hosting environment values override this setting; an empty value disables analytics. Rebuild after changing it. |
 | `DEMO_WEBHOOK_URL` | Server-only HTTPS lead provider. Unconfigured forms return **503**, retain input, and explicitly state that no request was sent. |
 | `DEMO_WEBHOOK_TOKEN` | Optional server-only bearer token for the lead provider. Never use a `NEXT_PUBLIC_` prefix. |
 
@@ -61,7 +62,9 @@ Dashboard data is illustrative and internally consistent: late arrivals are incl
 
 ## Analytics
 
-`src/lib/analytics.ts` exposes `configureAnalytics`, `setAnalyticsConsent`, and `track`. No provider or third-party script is loaded by default. Register a provider in a client integration and connect your consent UI before tracking where consent is required:
+Production uses the existing GA4 integration in `AnalyticsProvider` with measurement ID `G-JZR0K1Q8QM`, configured in `.env.production`. No additional Google tag snippet is needed. The Google script loads only after the visitor selects “Allow analytics”; declining sends no events. Local development remains unconfigured unless a measurement ID is supplied. A hosting environment override, including an empty value, takes precedence over `.env.production`.
+
+`src/lib/analytics.ts` exposes `configureAnalytics`, `setAnalyticsConsent`, and `track` for other client integrations:
 
 ```ts
 configureAnalytics((event, properties) => yourProvider.capture(event, properties), { requiresConsent: true });
@@ -69,6 +72,8 @@ setAnalyticsConsent("granted"); // only after the visitor's real consent
 ```
 
 Events cover hero CTAs, story start/completion/skip, stage navigation, pricing CTA, demo booking clicks, confirmed enquiry submission, and login. They do not include visitor names or contact details. No pre-consent events are buffered.
+
+Every Cal.com sales link records `demo_booking_click` with its location after consent. This measures a booking-page click, not a completed Cal.com booking. Verify production delivery in Google Tag Assistant or GA4 Realtime after deployment.
 
 ## Verification
 
