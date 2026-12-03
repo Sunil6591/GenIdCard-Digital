@@ -15,7 +15,7 @@ Open http://localhost:3002. For production: `npm run build`, then `npm start`. N
 
 Production builds use the standard `.next/` output expected by Vercel and `next start`. Development uses `.next-dev/` so a live preview cannot overwrite production build chunks. On Vercel, use the Next.js framework preset and leave Output Directory at its default (`.next`). Browser QA owns port 3102 via `start:qa`, keeping it separate from your normal preview on 3002.
 
-The primary contact route is **WhatsApp at +91 99605 09991** (`https://wa.me/919960509991`), as requested by the product owner. Header, hero, pricing, industry, footer, and floating CTAs open this conversation. No message is sent automatically. The optional enquiry form is under “Prefer to leave your details?” in the contact section; it is secondary to WhatsApp.
+The primary sales action is **Book a free demo**, opening [the FootfallIQ Cal.com booking page](https://cal.com/spopsy/footfalliq-demo) in a new tab. Header (desktop and mobile), hero, pricing, dashboard, FAQ, marketing-page, footer, contact, and floating actions use this destination. Opening the link does not confirm a booking. The optional enquiry form is under “Prefer to leave your details?” when its webhook is configured; it is secondary to demo booking.
 
 Logo, phone/dashboard avatar, and favicon assets are preserved unchanged from the original project's `public/digital/` folder.
 
@@ -68,7 +68,7 @@ configureAnalytics((event, properties) => yourProvider.capture(event, properties
 setAnalyticsConsent("granted"); // only after the visitor's real consent
 ```
 
-Events cover hero CTAs, story start/completion/skip, stage navigation, pricing CTA, WhatsApp contact, confirmed enquiry submission, and login. They do not include visitor names or contact details. No pre-consent events are buffered.
+Events cover hero CTAs, story start/completion/skip, stage navigation, pricing CTA, demo booking clicks, confirmed enquiry submission, and login. They do not include visitor names or contact details. No pre-consent events are buffered.
 
 ## Verification
 

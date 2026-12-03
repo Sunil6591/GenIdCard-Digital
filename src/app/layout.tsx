@@ -4,7 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import AnalyticsBridge from "@/components/layout/AnalyticsBridge";
-import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
+import FloatingDemoBooking from "@/components/layout/FloatingDemoBooking";
 import { siteConfig } from "@/lib/config";
 import { homeTitle, homeDescription, indexingEnabled, socialImage } from "@/lib/seo";
 import AnalyticsProvider from "@/components/layout/AnalyticsProvider";
@@ -28,5 +28,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#F8FAF8" };
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${inter.variable} ${devanagari.variable}`}><body><a href="#main-content" className="skip-link">Skip to content</a><Header />{children}<Footer /><FloatingWhatsApp /><AnalyticsProvider /><AnalyticsBridge /></body></html>;
+  return <html lang="en" className={`${inter.variable} ${devanagari.variable}`}><body><a href="#main-content" className="skip-link">Skip to content</a><Header />{children}<Footer /><FloatingDemoBooking /><AnalyticsProvider /><AnalyticsBridge /></body></html>;
 }

@@ -23,6 +23,8 @@ _Avoid_: Branch, geofence (when referring to the location itself)
 
 **Business owner**: A person who needs attendance visibility across sites and shifts.
 
+**Free demo**: A product walkthrough for a prospective business to explore FootfallIQ Attendance and discuss its requirements. Booking a free demo is separate from using the illustrative attendance scenes or starting a product trial.
+
 **Demonstration scene**: A clearly illustrative moment in the employee or supervisor attendance journey.
 
 **Approved template**: Exact WhatsApp message wording approved by Meta for use with the product. Product-owner acceptance of wording and illustrative sample interactions do not by themselves establish Meta approval.

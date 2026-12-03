@@ -23,6 +23,8 @@ test("all sitemap URLs expose unique metadata, HTML, valid structured data and c
     expect(html).toContain('content="index, follow"');
     expect(html).toContain('property="og:image" content="https://footfalliq.in/social-preview.png"');
     expect(html).not.toContain('name="keywords"');
+    expect(html).toContain('href="https://cal.com/spopsy/footfalliq-demo"');
+    expect(html).not.toContain('href="https://wa.me/');
     expect(html).not.toContain('href="http://localhost');
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(match => JSON.parse(match[1]));
     expect(blocks.length).toBeGreaterThan(0);

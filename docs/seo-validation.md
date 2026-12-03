@@ -15,7 +15,7 @@ Validation captured on 14 November 2026 before the requested deployment.
 
 Use `NEXT_PUBLIC_SITE_URL=https://footfalliq.in` and `NEXT_PUBLIC_APP_URL=https://attendance.footfalliq.in`. Optional GA4 requires a real `NEXT_PUBLIC_GA_MEASUREMENT_ID`; no Google analytics script loads without configuration and consent. Configure actual ownership tokens only if using HTML verification, or verify the Search Console domain property through DNS. Submit the production sitemap only after deployment and ownership verification. No verification or submission has been claimed.
 
-The optional enquiry form is displayed when `DEMO_WEBHOOK_URL` is configured. Its provider must persist or deliver enquiries before returning success; add deployment-level rate limiting. WhatsApp remains the working default enquiry route.
+The optional enquiry form is displayed when `DEMO_WEBHOOK_URL` is configured. Its provider must persist or deliver enquiries before returning success; add deployment-level rate limiting. Cal.com is the default demo booking route: https://cal.com/spopsy/footfalliq-demo.
 
 Vercel previews automatically receive noindex directives. For other staging deployments, set `SEO_INDEXING_ENABLED=false` at build time and use deployment access protection. HTTP/HTTPS and www behavior must also be checked at the production hosting edge.
 

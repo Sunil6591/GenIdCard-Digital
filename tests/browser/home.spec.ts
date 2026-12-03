@@ -6,8 +6,14 @@ test("all viewports have meaningful content, working navigation, and no horizont
   page.on("pageerror", e => errors.push(e.message));
   await page.goto("/");
   await expect(page.locator('head link[rel="icon"]').first()).toHaveAttribute("href", "/digital/fav.ico");
-  await expect(page.getByRole("link", { name: /Chat with FootfallIQ on WhatsApp/ })).toHaveAttribute("href", "https://wa.me/919960509991");
-  await expect(page.getByRole("link", { name: "Book a demo", exact: true })).toHaveCount(0);
+  const bookingLinks = page.locator('a[href="https://cal.com/spopsy/footfalliq-demo"]');
+  expect(await bookingLinks.count()).toBeGreaterThanOrEqual(9);
+  for (const link of await bookingLinks.all()) {
+    await expect(link).toContainText("Book a free demo");
+    await expect(link).toHaveAttribute("target", "_blank");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+  await expect(page.locator('a[href^="https://wa.me/"]')).toHaveCount(0);
   for (const size of [{ width: 320, height: 640 }, { width: 375, height: 667 }, { width: 390, height: 844 }, { width: 430, height: 932 }, { width: 768, height: 1024 }, { width: 1024, height: 768 }, { width: 1440, height: 1000 }, { width: 1920, height: 1080 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(size);
     await expect(page.locator("h1")).toBeVisible();
@@ -21,6 +27,7 @@ test("all viewports have meaningful content, working navigation, and no horizont
   await page.screenshot({ path: `docs/screenshots/${testInfo.project.name}-mobile-hero.png`, animations: "disabled" });
   await page.getByLabel("Toggle navigation").click();
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+  await expect(page.locator(".mobile-demo-link")).toHaveAccessibleName("Book a free demo");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("navigation", { name: "Mobile navigation" })).not.toBeVisible();
   expect(errors).toEqual([]);
@@ -72,9 +79,9 @@ test("dashboard filters and sample report export work; enquiry never falsely suc
   const downloaded = page.waitForEvent("download");
   await dashboard.getByLabel("Download demonstration attendance report").click();
   expect((await downloaded).suggestedFilename()).toBe("footfalliq-sample-attendance.csv");
-  // Unconfigured deployments retain the working WhatsApp route and hide the unusable form.
+  // Unconfigured deployments retain the working Cal.com booking route and hide the unusable form.
   await expect(page.locator(".demo-form")).toHaveCount(0);
-  await expect(page.locator('#contact a[href="https://wa.me/919960509991"]').first()).toBeVisible();
+  await expect(page.locator('#contact a[href="https://cal.com/spopsy/footfalliq-demo"]').first()).toBeVisible();
   const response = await page.request.post("/api/demo", { data: { name: "Asha Patil", business: "Example Services", contact: "asha@example.com", employees: "26–100", message: "" } });
   expect(response.status()).toBe(503);
   expect((await response.json()).error).toContain("has not been sent");

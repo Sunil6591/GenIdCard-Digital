@@ -30,7 +30,7 @@ Equivalent WebKit captures are in the same directory.
 
 Use Node 24 (`nvm use`), then `npm ci`, `npm test`, `npm run build`, and `npm run test:browser`. Chrome uses the installed browser; WebKit must be installed with `npx playwright install webkit`. This session installed WebKit under `/tmp/footfalliq-playwright`; set `PLAYWRIGHT_BROWSERS_PATH` to that directory when reusing it. Browser QA uses port 3102; the normal development/production preview uses 3002.
 
-WhatsApp enquiries work through the supplied public number. Optional form delivery, approved legal policies, final template approval, and the final marketing/login origins still require launch configuration as documented in the README.
+Sales actions open the free demo booking page at https://cal.com/spopsy/footfalliq-demo. Optional form delivery, approved legal policies, final template approval, and the final marketing/login origins still require launch configuration as documented in the README.
 
 ## Vercel output-directory correction
 

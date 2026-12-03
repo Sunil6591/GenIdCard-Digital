@@ -12,7 +12,7 @@ Improve the existing Next.js 14 App Router marketing website. Preserve the premi
 - All demonstrated product capabilities are confirmed live, and supplied WhatsApp templates are confirmed approved. Reconcile stale source documentation, generated template status, tests, and public copy without changing exact approved message bodies.
 - Demonstration people, messages, locations, and dashboard records remain illustrative. Independently invented sample messages are not automatically approved template wording.
 - English marketing pages only. Preserve English, Hindi, and Marathi WhatsApp demonstrations; add no nonexistent locale alternates.
-- Contact-based pricing. WhatsApp is the main enquiry route; show the optional form when delivery is configured.
+- Contact-based pricing. Cal.com is the main demo booking route; show the optional form when delivery is configured.
 - GA4 when configured, with contact clicks distinguished from delivered enquiries. Do not claim signup completion based on a marketing-site click or send attendance/tenant data to analytics.
 - Prepare a standard privacy draft identifying Spopsy (Sole Proprietorship) and `yo@spopsy.com`. Keep unresolved practices explicit for review; do not present drafts as definitive or invent approved terms.
 - Defer the public blog. Document future architecture and an editorial plan without publishing empty routes or unreviewed articles.
@@ -38,7 +38,7 @@ Publish each page only with complete, accurate, useful content and unique metada
 | `/solutions/construction/` | Worksite attendance and assigned work locations |
 | `/solutions/field-services/` | Assigned-location attendance for mobile teams |
 | `/pricing/` | Contact-based quotation information |
-| `/demo/` | WhatsApp-first walkthrough enquiry and conditional form |
+| `/demo/` | Free demo booking through Cal.com and conditional enquiry form |
 
 Maintain the existing privacy and terms routes with accurate draft status until approved content is ready. No draft, unpublished, or authenticated URLs belong in the marketing sitemap.
 
